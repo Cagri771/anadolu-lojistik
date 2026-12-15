@@ -166,7 +166,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </ol>
   <label class="mut" for="nmIn">Şirketinin adı</label>
   <input id="nmIn" maxlength="28" value="Anadolu Lojistik">
-  <div class="btns"><button class="btn" id="go">Başla</button><button class="btn alt" id="goload">Kayıt kodum var</button></div>
+  <div class="btns"><button class="btn" id="go">Başla</button><button class="btn alt" id="goload">Kayıt kodum var</button><button class="btn alt" id="gologin">Hesabımla giriş yap</button></div>
   <p class="mut" style="font-size:12.5px;margin-bottom:0">Haritayı tek parmakla kaydır, iki parmakla yakınlaştır, bir ile dokunarak şube aç. Sağdaki 3B düğmesi arazili haritaya geçirir. Fiyatlar 2026 sonu Türkiye'sinden esinlenir, oyun için sadeleştirilmiştir.</p>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -689,7 +689,7 @@ function renderCo(){const v=coValue();const nx=HQ[S.tier];const pr=nx?clamp(v/nx
  `<h3>Kredi</h3><div class="mut">Borç ${money(S.debt)} / limit ${money(loanCap())}, aylık faiz %${(intRate()*100).toFixed(1).replace('.',',')} (borç arttıkça yükselir, en fazla %6). Limit genel merkez seviyesine göre artar, Holding kulesinde ₺1 Mr olur.</div><div class="bar"><i style="width:${Math.round(clamp(S.debt/loanCap(),0,1)*100)}%"></i></div><div class="btns">${[5e6,50e6,250e6].filter(x=>x<=loanCap()).map(x=>`<button class="btn alt" data-a="loan" data-x="${x}" ${S.debt+x>loanCap()?'disabled':''}>${money(x).replace('₺','')} çek</button>`).join('')}</div><div class="btns" style="margin-top:6px">${[5e6,50e6,250e6].filter(x=>x<=loanCap()).map(x=>`<button class="btn alt" data-a="repay" data-x="${x}" ${S.debt<x||S.cash<x?'disabled':''}>${money(x).replace('₺','')} öde</button>`).join('')}</div>`+
  `<h3>Şubeler ve depolar</h3>`+(()=>{const rest=CITIES.filter(c=>!S.branches.includes(c.name));if(!rest.length)return '<div class="mut">Türkiye\'nin tüm illerinde şuben var.</div>';const tot=rest.reduce((s2,x)=>s2+branchCost(x.name),0);let cash=S.cash,n=0;for(const c of [...rest].sort((x,y)=>branchCost(x.name)-branchCost(y.name))){if(cash<branchCost(c.name))break;cash-=branchCost(c.name);n++;}return `<div class="mut">81 ilin ${new Set(S.branches.map(provOf)).size} tanesinde şuben var. Kalan ${rest.length} şube yeri (İskenderun limanı dahil) için toplam ${money(tot)}. Her şube günlük ₺3.000 gider.</div><div class="btns"><button class="btn" data-a="ball" ${S.cash<tot?'disabled':''}>Tüm illerde aç · ${money(tot)}</button><button class="btn alt" data-a="bsome" ${n?'':'disabled'}>Paranın yettiği kadar aç (${n} il)</button></div>`;})()+S.branches.slice(0,12).map(b=>`<button class="it" data-a="city" data-c="${esc(b)}"><div class="top"><span class="rt">${esc(b)}</span><span class="mut">${S.depots.includes(b)?'Şube + depo':'Şube'}</span></div></button>`).join('')+(S.branches.length>12?`<div class="mut">ve ${S.branches.length-12} şube daha. Haritada altın renkli iller.</div>`:'')+`<div class="mut">Yeni şube için haritada bir ile dokun.</div>`+
  `<h3>Haberler</h3>`+(S.news.length?S.news.slice(0,8).map(n=>`<div class="mut" style="padding:5px 0;border-bottom:1px solid var(--line)">${dateStr(n.t).slice(0,-6)}: ${esc(n.txt)}</div>`).join(''):'<div class="mut">Henüz haber yok.</div>')+
- `<h3>Kayıt</h3><div class="mut">Oyun bu cihazda otomatik kaydedilir, güncellemelerde kaydın korunur. Başka cihaza taşımak için kodu dışa aktar.</div><div class="btns"><button class="btn alt" data-a="svout">Kaydı dışa aktar</button><button class="btn alt" data-a="svin">Kayıt yükle</button></div>`+
+ onlineSection()+`<h3>Kayıt</h3><div class="mut">Oyun bu cihazda otomatik kaydedilir, güncellemelerde kaydın korunur. Başka cihaza taşımak için kodu dışa aktar.</div><div class="btns"><button class="btn alt" data-a="svout">Kaydı dışa aktar</button><button class="btn alt" data-a="svin">Kayıt yükle</button></div>`+
  `<div class="btns"><button class="btn red" data-a="reset">Yeni oyun</button></div>`;}
 let lineDraft={type:'tir',a:'',b:''};
 function renderLines(){const open=S.lines.length<maxL();const types=Object.keys(VT).filter(k=>S.tier>=VT[k].tier);if(!types.includes(lineDraft.type))lineDraft.type=types[0];const t=VT[lineDraft.type];
@@ -745,6 +745,9 @@ sheet.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)re
  else if(a==='branch'){const c=b.dataset.c,cost=branchCost(c);if(S.cash>=cost&&!S.branches.includes(c)){S.cash-=cost;S.branches.push(c);toast(`${c} şubesi açıldı.`,'good');spawnJobs(3);dirty=true;save();draw();}}
  else if(a==='depot'){const c=b.dataset.c;if(S.cash>=3e6&&S.tier>=2){S.cash-=3e6;S.depots.push(c);toast(`${c} deposu kuruldu.`,'good');save();draw();}}
  else if(a==='wheel')openWheel();
+ else if(a==='login')authModal('in');
+ else if(a==='logout'){if(ON.sb){cloudSave(false).finally(()=>ON.sb.auth.signOut());}toast('Çıkış yapıldı. Oyun bu cihazda kalmaya devam eder.','good',2600,true);}
+ else if(a==='csave')cloudSave(true);
  else if(a==='inclear'){S.inbox=[];S.unread=0;bell();draw();}
  else if(a==='svout')openSaveModal('out');
  else if(a==='svin')openSaveModal('in');
@@ -867,6 +870,45 @@ $('#vt').addEventListener('click',()=>setMapMode(!M2.on));
 $('#zin').addEventListener('click',()=>{if(M2.on)m2zoom(1.4);else{const off=cam.position.clone().sub(controls.target);off.multiplyScalar(0.7);cam.position.copy(controls.target).add(off);}});
 $('#zout').addEventListener('click',()=>{if(M2.on)m2zoom(1/1.4);else{const off=cam.position.clone().sub(controls.target);off.multiplyScalar(1.4);cam.position.copy(controls.target).add(off);}});
 
+/* ---------- online: hesap, bulut kaydı, sıralama ---------- */
+const SB_URL='https://bppoqkvbwxxhkfnculot.supabase.co',SB_KEY='sb_publishable_ouv4U2SJ254WXxxA5nc-yQ_5VnOIdjH';
+const ON={sb:null,user:null,last:0,busy:false,lb:null,lbT:0,err:'',ask:false};
+function sbInit(){if(ON.sb||!window.supabase||SB_URL.startsWith('__'))return;try{ON.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'anadolu-lojistik-auth'}});
+ ON.sb.auth.getSession().then(({data})=>{ON.user=data.session?data.session.user:null;if(ON.user)afterLogin(false);dirty=true;});
+ ON.sb.auth.onAuthStateChange((ev,ses)=>{const was=ON.user;ON.user=ses?ses.user:null;if(ON.user&&!was&&ev==='SIGNED_IN')afterLogin(true);dirty=true;});}catch(e){console.warn('supabase',e);}}
+function sbLoad(){if(window.supabase){sbInit();return;}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';s.async=true;s.onload=sbInit;document.head.appendChild(s);}
+const gameDay=()=>Math.floor(S.t/24);
+async function cloudSave(manual){if(!ON.sb||!ON.user||ON.busy||!S.started)return;ON.busy=true;try{save();const {data,error}=await ON.sb.rpc('submit_save',{p_data:S,p_value:Math.round(coValue()),p_tier:S.tier,p_branches:S.branches.length,p_day:S.t/24,p_company:S.name.slice(0,28)});if(error)throw error;ON.last=Date.now();ON.err='';ON.lbT=0;if(manual)toast(data&&data.suspect?'Buluta kaydedildi, ama bu kayıt sıralamaya girmiyor (olağandışı hızlı büyüme).':'Buluta kaydedildi.','good',2600,true);}catch(e){ON.err=(e&&e.message)||'bağlantı yok';if(manual)toast('Buluta kaydedilemedi: '+ON.err,'bad');}ON.busy=false;dirty=true;}
+async function afterLogin(fresh){if(!ON.sb||!ON.user)return;try{const {data,error}=await ON.sb.from('saves').select('data,day,value,updated_at').eq('user_id',ON.user.id).maybeSingle();if(error)throw error;
+ if(!data){if(S.started)cloudSave(false);return;}
+ const cloud=data.data;const localNew=!S.started||(S.t<24&&S.fleet.length<=2);
+ if(localNew){useCloud(cloud);return;}
+ if(Math.abs((cloud.t||0)-S.t)<1&&cloud.name===S.name){ON.last=Date.parse(data.updated_at)||Date.now();return;}
+ chooseSave(cloud,data);}catch(e){ON.err=(e&&e.message)||'bağlantı yok';}}
+function useCloud(cloud){try{S=migrate(cloud);S.started=true;save();$('#intro').hidden=true;closeSheet();boot(false);toast(`Bulut kaydı yüklendi: ${S.name}`,'good',2600,true);}catch(e){toast('Bulut kaydı açılamadı.','bad');}}
+function chooseSave(cloud,row){const m=$('#modal');const d=x=>`${esc(x.name)} · ${Math.floor((x.t||0)/24)}. gün`;
+ m.innerHTML=`<div class="box"><h1 style="font-size:30px">Hangi kayıtla devam edelim?</h1><p class="mut">Hesabında bulutta bir kayıt var, bu cihazda da farklı bir oyun var.</p>
+ <div class="veh"><div><b>Buluttaki kayıt</b><div class="mut">${d(cloud)} · değer ${money(row.value||0)}</div></div><button class="btn" id="usecloud">Bunu aç</button></div>
+ <div class="veh"><div><b>Bu cihazdaki kayıt</b><div class="mut">${d(S)} · değer ${money(coValue())}</div></div><button class="btn alt" id="uselocal">Bunu sakla</button></div>
+ <p class="mut" style="font-size:12.5px">Seçmediğin kayıt silinir. Emin değilsen önce Şirket › Kaydı dışa aktar ile kodunu al.</p></div>`;m.hidden=false;
+ $('#usecloud').onclick=()=>{m.hidden=true;useCloud(cloud);};$('#uselocal').onclick=()=>{m.hidden=true;cloudSave(true);};}
+function authModal(mode){const m=$('#modal');mode=mode||'in';
+ m.innerHTML=`<div class="box"><h1 style="font-size:30px">${mode==='in'?'Giriş yap':'Hesap oluştur'}</h1><p class="mut">${mode==='in'?'Kaydın buluta yedeklenir, başka cihazdan aynı hesapla devam edersin ve gerçek oyuncu sıralamasına girersin.':'E-posta ve şifreyle ücretsiz hesap aç. Bu cihazdaki oyunun hesaba aktarılır.'}</p>
+ <div style="display:grid;gap:8px"><input id="aem" type="email" autocomplete="email" placeholder="E-posta" inputmode="email"><input id="apw" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" placeholder="Şifre (en az 6 karakter)"></div>
+ <div id="amsg" class="mut" style="min-height:22px;margin-top:6px"></div>
+ <div class="btns"><button class="btn" id="ago">${mode==='in'?'Giriş yap':'Hesap oluştur'}</button><button class="btn alt" id="aswap">${mode==='in'?'Hesabım yok':'Hesabım var'}</button><button class="btn alt" id="ax">Vazgeç</button></div></div>`;m.hidden=false;
+ $('#ax').onclick=()=>{m.hidden=true;};$('#aswap').onclick=()=>authModal(mode==='in'?'up':'in');
+ $('#ago').onclick=async()=>{const em=$('#aem').value.trim(),pw=$('#apw').value;const msg=$('#amsg');if(!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='Geçerli bir e-posta yaz.';return;}if(pw.length<6){msg.textContent='Şifre en az 6 karakter olmalı.';return;}
+  if(!ON.sb){msg.textContent='Sunucuya bağlanılamadı. İnternetini kontrol et.';return;}$('#ago').disabled=true;msg.textContent='Bekle…';
+  try{if(mode==='in'){const {error}=await ON.sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;m.hidden=true;toast('Giriş yapıldı.','good',2400,true);}
+  else{const {data,error}=await ON.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session){m.hidden=true;toast('Hesap oluşturuldu.','good',2400,true);}else{msg.innerHTML='Hesap oluşturuldu. <b>E-postana gelen bağlantıya tıkla</b>, sonra buraya dönüp giriş yap.';$('#ago').disabled=false;mode='in';$('#ago').textContent='Giriş yap';}}}
+  catch(e){const t=(e&&e.message)||'';msg.textContent=/Invalid login/i.test(t)?'E-posta ya da şifre yanlış.':/not confirmed/i.test(t)?'E-postanı henüz onaylamadın. Gelen kutundaki bağlantıya tıkla.':/already registered/i.test(t)?'Bu e-postayla hesap var. Giriş yap.':/rate limit/i.test(t)?'Çok fazla deneme oldu, biraz sonra tekrar dene.':'Olmadı: '+t;$('#ago').disabled=false;}};}
+async function fetchLB(){if(!ON.sb||Date.now()-ON.lbT<60000)return;ON.lbT=Date.now();try{const {data,error}=await ON.sb.from('leaderboard').select('user_id,company,value,tier,branches,day').order('value',{ascending:false}).limit(20);if(error)throw error;ON.lb=data;dirty=true;}catch(e){ON.lb=ON.lb||[];}}
+function onlineSection(){if(SB_URL.startsWith('__'))return '';fetchLB();
+ const acc=!ON.sb?'<div class="mut">Sunucuya bağlanılıyor… İnternet yoksa oyun yine de bu cihazda kaydedilir.</div>':ON.user?`<div class="mut">${esc(ON.user.email||'')} ile girişlisin. ${ON.last?'Son bulut kaydı: '+new Date(ON.last).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'Henüz buluta kaydedilmedi.'}${ON.err?' · <span class="neg">'+esc(ON.err)+'</span>':''}</div><div class="btns"><button class="btn alt" data-a="csave" ${ON.busy?'disabled':''}>Şimdi buluta kaydet</button><button class="btn alt" data-a="logout">Çıkış yap</button></div>`:`<div class="mut">Giriş yapmadan oynamaya devam edebilirsin. Hesap açarsan kaydın buluta yedeklenir ve gerçek oyuncu sıralamasına girersin.</div><div class="btns"><button class="btn" data-a="login">Giriş yap / Hesap aç</button></div>`;
+ const lb=ON.lb==null?'<div class="mut">Yükleniyor…</div>':!ON.lb.length?'<div class="mut">Henüz kimse yok. İlk sen ol!</div>':ON.lb.map((r,i)=>{const me=ON.user&&r.user_id===ON.user.id;return `<div class="row" style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);${me?'font-weight:700;color:var(--a)':''}"><span>${i+1}. ${esc(r.company)} <span class="mut">· ${HQ[clamp(r.tier,1,5)-1].c} · ${r.day}. gün</span></span><span>${money(r.value)}</span></div>`;}).join('');
+ return `<h3>Hesap ve bulut kaydı</h3>${acc}<h3>Gerçek oyuncular sıralaması</h3>${lb}`;}
+
 /* ---------- loop ---------- */
 let last=performance.now(),uiT=0,uiN=0,hold=false,holdT=0;
 sheet.addEventListener('pointerdown',()=>{hold=true;clearTimeout(holdT);});
@@ -876,8 +918,12 @@ function frame(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(S.started
 function boot(isNew){bell();setMapMode(M2.on);M2.pk='';if(innerWidth<700){const B=NODES[S.branches[0]]||NODES['İstanbul'];M2.cx=X(clamp(B.lon+3.2,29,42));M2.cz=Z(39.6);m2clamp();}if(isNew){S.started=false;addVehicle('van','İstanbul');addVehicle('tir','İstanbul');spawnJobs(8);$('#intro').hidden=false;}setSpeed(S.started?S.speed:1);hud();}
 $('#go').addEventListener('click',()=>{const n=$('#nmIn').value.trim();if(n)S.name=n.slice(0,28);S.started=true;$('#intro').hidden=true;genTender();save();openSheet('jobs');toast('İlk işini seç: kâr ve teslim süresine bak.','');});
 $('#goload').addEventListener('click',()=>openSaveModal('in'));
+$('#gologin').addEventListener('click',()=>authModal('in'));
 S=load();if(S){S.started=true;boot(false);offlineCheck();}else{S=fresh();boot(true);}
 setInterval(()=>{if(S.started)save();},15000);
+setInterval(()=>cloudSave(false),90000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.started){save();cloudSave(false);}});
+sbLoad();
 $('#load').remove();
 requestAnimationFrame(frame);
 if(location.protocol==='file:')window.__d={migrate,exportCode,importCode,M2,w2s,NODES,cam,controls,scene,focus,S:()=>S,lineEst,lineFee,closeLine,genTender,winChance,openWheel,offlineCheck,save,step,canCarry,estimate,assign,addVehicle,coValue,VT,branchCost,spawnJobs};
