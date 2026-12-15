@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Anadolu Lojistik">
 <meta name="theme-color" content="#0b1626">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22gd%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd77a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e9a630%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%22.5%22%20cy%3D%22.38%22%20r%3D%22.75%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d3a60%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b1626%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bg%29%22/%3E%3Cpath%20d%3D%22M104%20404%20L256%20104%20L408%20404%22%20fill%3D%22none%22%20stroke%3D%22url%28%23gd%29%22%20stroke-width%3D%2270%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2210%22/%3E%3Cpath%20d%3D%22M58%20322%20C170%20262%20300%20258%20404%20296%22%20fill%3D%22none%22%20stroke%3D%22%230b1626%22%20stroke-width%3D%2258%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M58%20322%20C170%20262%20300%20258%20404%20296%22%20fill%3D%22none%22%20stroke%3D%22%232a4468%22%20stroke-width%3D%2240%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M70%20316%20C170%20262%20300%20258%20392%20292%22%20fill%3D%22none%22%20stroke%3D%22%23ffd77a%22%20stroke-width%3D%227%22%20stroke-dasharray%3D%2222%2016%22/%3E%3Cpath%20d%3D%22M392%20252%20L466%20306%20L382%20334%20Z%22%20fill%3D%22url%28%23gd%29%22%20stroke%3D%22%230b1626%22%20stroke-width%3D%2210%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <meta name="claude:search" content="Anadolu Lojistik, Türkiye’nin 81 ili üzerinde geçen bir lojistik şirketi tycoon oyunu. Lacivert ve altın renkli 2B il haritasında il seçip şube açılır, isteğe bağlı 3B arazi haritası da vardır. Oyuncu kamyonet ve tırla başlayıp frigorifik tır, tanker, yük treni, feeder gemi ve kargo uçağıyla şirketini büyütür; yük ilanları, hatlar, ihaleler, genel merkez, personel ve sıralama sistemleri vardır. Mobil uyumlu taşımacılık ve nakliye simülasyonu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,17 +106,29 @@ body.sh #mapbtns{display:none}
 .tag.gold{background:rgba(242,181,68,.16);color:var(--a);border-color:rgba(242,181,68,.4)}
 .tag.ok{background:rgba(47,191,113,.16);color:#7ee2a8;border-color:rgba(47,191,113,.45)}
 .tag.off{color:#7d8ea6}
+#co .nm{display:flex;align-items:center;gap:6px;white-space:nowrap}#cname{overflow:hidden;text-overflow:ellipsis}#co .lg{width:20px;height:20px;flex:none;border-radius:5px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}.brand svg{width:84px;height:84px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.brand h1{margin:0!important;line-height:.95!important}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}}
 </style>
 </head>
 <body>
-<div id="load">Anadolu Lojistik<small>Türkiye haritası hazırlanıyor…</small></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 512 512"><defs>
+<linearGradient id="lgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd77a"/><stop offset="1" stop-color="#e9a630"/></linearGradient>
+<radialGradient id="lbg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#1d3a60"/><stop offset="1" stop-color="#0b1626"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#lbg)"/>
+<path d="M104 404 L256 104 L408 404" fill="none" stroke="url(#lgd)" stroke-width="70" stroke-linejoin="miter" stroke-miterlimit="10"/>
+<path d="M58 322 C170 262 300 258 404 296" fill="none" stroke="#0b1626" stroke-width="58" stroke-linecap="round"/>
+<path d="M58 322 C170 262 300 258 404 296" fill="none" stroke="#2a4468" stroke-width="40" stroke-linecap="round"/>
+<path d="M70 316 C170 262 300 258 392 292" fill="none" stroke="#ffd77a" stroke-width="7" stroke-dasharray="22 16"/>
+<path d="M392 252 L466 306 L382 334 Z" fill="url(#lgd)" stroke="#0b1626" stroke-width="10" stroke-linejoin="round"/></symbol></svg>
+<div id="load"><svg class="lg" style="width:96px;height:96px;margin-bottom:8px"><use href="#logo"/></svg>Anadolu Lojistik<small>Türkiye haritası hazırlanıyor…</small></div>
 <canvas id="c"></canvas>
 <canvas id="m2" aria-label="Türkiye il haritası"></canvas>
 <div id="labels"></div>
 <header id="hud">
-  <div class="card" id="co"><div class="nm" id="cname">Anadolu Lojistik</div><div id="cash">₺0</div><div id="tier"></div></div>
+  <div class="card" id="co"><div class="nm"><svg class="lg"><use href="#logo"/></svg><span id="cname">Anadolu Lojistik</span></div><div id="cash">₺0</div><div id="tier"></div></div>
   <div class="card" id="clock"><div id="date"></div><div class="seg" id="speed"><button data-s="0" aria-label="Duraklat">II</button><button data-s="1">1x</button><button data-s="3">3x</button><button data-s="10">10x</button></div></div>
 </header>
 <div id="toasts" aria-live="polite"></div>
@@ -131,7 +144,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </nav>
 <div id="modal" class="modal" hidden></div>
 <div id="intro" class="modal" hidden><div class="box">
-  <h1>Anadolu Lojistik</h1>
+  <div class="brand"><svg><use href="#logo"/></svg><h1>Anadolu<br>Lojistik</h1></div>
   <div class="mut">Bir konteyner ofis, bir kamyonet ve bir tırla İstanbul'da başlıyorsun. Hedef: Türkiye'nin en büyük lojistik holdingi.</div>
   <ol>
     <li><b>İlanlar</b>dan yük seç, aracını ata. Kâr ve teslim süresine bak.</li>
