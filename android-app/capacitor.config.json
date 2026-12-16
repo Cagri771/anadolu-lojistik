@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.cagri771.anadolulojistik",
+  "appName": "Anadolu Lojistik",
+  "webDir": "www",
+  "server": {
+    "url": "https://cagri771.github.io/anadolu-lojistik/",
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0b1626"
+  }
+}
