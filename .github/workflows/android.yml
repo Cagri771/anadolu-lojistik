@@ -17,7 +17,6 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
-      - uses: android-actions/setup-android@v3
       - run: npm ci
       - run: cp ../index.html www/index.html && npx cap sync android
       - name: İmza anahtarını hazırla
