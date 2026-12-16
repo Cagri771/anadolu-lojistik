@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head>
+<head><meta name="al-build" content="1797410336">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Anadolu Lojistik</title>
@@ -1388,6 +1388,10 @@ $('#load').remove();
 requestAnimationFrame(frame);
 if(location.protocol==='file:')window.__d={PZ,pzFetch,pzOpen,invVal,bistP,PZA,cos,renderLook,showProfile,shareCard,migrate,exportCode,importCode,M2,w2s,NODES,cam,controls,scene,focus,S:()=>S,lineEst,lineFee,closeLine,genTender,genOffer,offerCounter,profMult,CITIES,inNet,payMult,ON,openSheet,EVENTS,winChance,openWheel,offlineCheck,save,step,canCarry,estimate,assign,addVehicle,coValue,VT,branchCost,spawnJobs};
 }
+// ---- Otomatik güncelleme (ana ekran uygulaması eski sürümde kalmasın) ----
+const BUILD=(document.querySelector('meta[name="al-build"]')||{}).content||'';let updT=0;
+async function checkUpd(){if(location.protocol!=='https:'||!BUILD||Date.now()-updT<60000)return;updT=Date.now();try{const u=location.href.split('#')[0];const r=await fetch(u,{cache:'reload'});if(!r.ok)return;const t=await r.text();const m=t.match(/name="al-build" content="(\d+)"/);if(!m||m[1]===BUILD)return;if(sessionStorage.getItem('al-upd')===m[1])return;sessionStorage.setItem('al-upd',m[1]);try{if(S&&S.started)save();}catch(e){}toast('Yeni sürüm yükleniyor…','good',1500,true);setTimeout(()=>location.reload(),900);}catch(e){}}
+setTimeout(checkUpd,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd();});setInterval(checkUpd,10*60000);
 </script>
 </body>
 </html>
